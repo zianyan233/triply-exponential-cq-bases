@@ -1,5 +1,7 @@
 # Triply exponential bases of most-general fitting conjunctive queries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144034.svg)](https://doi.org/10.5281/zenodo.25144034)
+
 [Preprint (PDF)](paper/main.pdf) · [Source](paper/main.tex) · [Lean proof](lean/TreeBasis.lean) · [Exact tests](verification/check.py) · [Scope and proof audit](AUDIT.md) · [Independent reproducibility review](REVIEW.md)
 
 **Independent improvement of a bound, not a claim to resolve a named author conjecture.**
