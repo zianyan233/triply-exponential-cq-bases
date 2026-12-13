@@ -1,0 +1,115 @@
+'ClockTree.Sim.holds' does not depend on any axioms
+'ClockTree.Hom.holds' does not depend on any axioms
+'ClockTree.holds_pair' depends on axioms: [propext]
+'ClockTree.holds_pack' depends on axioms: [propext, Classical.choice]
+'ClockTree.Tight.rev' does not depend on any axioms
+'ClockTree.Trail.append' does not depend on any axioms
+'ClockTree.Tight.one' does not depend on any axioms
+'ClockTree.Trail.zero' does not depend on any axioms
+'ClockTree.Trail.pop' does not depend on any axioms
+'ClockTree.Ends.forward' does not depend on any axioms
+'ClockTree.Ends.reverse' does not depend on any axioms
+'ClockTree.trace_equiv' does not depend on any axioms
+'ClockTree.cell_eq' does not depend on any axioms
+'ClockTree.cell_card' does not depend on any axioms
+'ClockTree.central' depends on axioms: [propext, Quot.sound]
+'ClockTree.local_out' does not depend on any axioms
+'ClockTree.local_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.out_digit' depends on axioms: [propext]
+'ClockTree.in_digit' depends on axioms: [propext, Quot.sound]
+'ClockTree.tight_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.first_block' depends on axioms: [propext, Quot.sound]
+'ClockTree.timer_ends' depends on axioms: [propext, Quot.sound]
+'ClockTree.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.clock_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.clock_length' depends on axioms: [propext, Quot.sound]
+'ClockTree.clock_exp' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.seven' depends on axioms: [propext]
+'ClockTree.BasisCase.N_active' depends on axioms: [propext]
+'ClockTree.BasisCase.valid' depends on axioms: [propext]
+'ClockTree.BasisCase.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.not_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.keep_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.keep_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.forced_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.shift_sim' depends on axioms: [propext]
+'ClockTree.BasisCase.head_step' does not depend on any axioms
+'ClockTree.BasisCase.seed_length' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.seed_exp' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.pos_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.establishes' does not depend on any axioms
+'ClockTree.BasisCase.member_rejects' depends on axioms: [propext]
+'ClockTree.BasisCase.body_on_line' depends on axioms: [propext]
+'ClockTree.BasisCase.member_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.pin' depends on axioms: [propext]
+'ClockTree.BasisCase.local_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.uniform_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.card_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.card_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.unpad' depends on axioms: [propext]
+'ClockTree.BasisCase.body_eq' depends on axioms: [propext]
+'ClockTree.BasisCase.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.addr_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.demo_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.tagstep' does not depend on any axioms
+'ClockTree.BasisCase.body_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.member_demo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.weaken' does not depend on any axioms
+'ClockTree.BasisCase.trans' does not depend on any axioms
+'ClockTree.BasisCase.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.all_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.canonical_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.canonical_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.max_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.basis_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.palette_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.basis_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.minimal_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.canonical_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.canonical_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.trace_pin' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.to_timer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.sample_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.fork_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.leaf_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.tree_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.full_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.treeQuery_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.treeQuery_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.included_trans' does not depend on any axioms
+'ClockTree.BasisCase.graph_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.graph_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.boolean_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.unary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.ushape' depends on axioms: [propext]
+'ClockTree.BasisCase.ubij' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.unary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.recover' does not depend on any axioms
+'ClockTree.BasisCase.row_present' does not depend on any axioms
+'ClockTree.BasisCase.entry_bij' does not depend on any axioms
+'ClockTree.BasisCase.can_return' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.can_carry' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.disabled' depends on axioms: [propext, Quot.sound]
+'ClockTree.BasisCase.missing_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.binary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.neg_unary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.neg_binary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.fact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.count_with_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.BasisCase.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

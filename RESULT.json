@@ -1,0 +1,35 @@
+{
+  "status": "SOLVED",
+  "headline": "Triply exponential bases of most-general fitting conjunctive queries",
+  "source": "https://arxiv.org/abs/2206.05080v3",
+  "source_doi": "10.1145/3858670",
+  "target": "Explicit basis cardinality at the tower height allowed by Theorems 3.32 and 5.32; strengthening the lower bound of Theorem 3.42",
+  "theorems": [
+    "For every k >= 0 there are k+1 positive examples and one fixed seven-element negative over four unary and two binary relations, with exactly 14*k^2+37*k+112 facts in total.",
+    "For each of unary tree CQs and unrestricted unary CQs, a basis exists and the minimum number of members is M = 2^(2^(8*2^k-5)). Every inclusion-minimal basis has this exact size.",
+    "Adding one unary Root fact per example gives the identical basis count for all Boolean CQs, with 14*k^2+38*k+114 input facts.",
+    "In each class the number of weakly most-general equivalence classes is M."
+  ],
+  "lean_files": [
+    "lean/TreeBasis.lean"
+  ],
+  "lean_endpoint": "ClockTree.BasisCase.conclusion",
+  "verify_cmd": [
+    "python3 verification/check.py",
+    "python3 verification/independent.py",
+    "lake update",
+    "lake exe cache get",
+    "lake env lean -j1 -DwarningAsError=true lean/TreeBasis.lean"
+  ],
+  "axiom_reports": 115,
+  "formal_scope": "All k: exact positive and negative fact counts, exact basis cardinality and minimality for tree terms with two edge directions and for marked canonical structures with either singleton or arbitrary marks. Semantic tree maximality is checked directly. The general maximum-class count follows textually by containment from the checked covering and separation results.",
+  "status_scope": "Cardinality theorem for an explicit family, not a decision lower bound, compressed representation lower bound, or assertion that the authors posed this as a separate named conjecture. Independent preprint.",
+  "version": "1.0.0",
+  "contribution_type": "Independent strengthening of a lower bound, not a solution to a named author conjecture.",
+  "source_results": [
+    "https://arxiv.org/pdf/2206.05080v3#page=31",
+    "https://arxiv.org/pdf/2206.05080v3#page=51",
+    "https://arxiv.org/pdf/2206.05080v3#page=26"
+  ],
+  "reproducibility_review": "REVIEW.md"
+}
