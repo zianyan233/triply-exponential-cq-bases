@@ -1,5 +1,7 @@
 # Sharp growth of bases of most-general fitting conjunctive queries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25145574.svg)](https://doi.org/10.5281/zenodo.25145574) · [Version 1](https://doi.org/10.5281/zenodo.25144034)
+
 [Preprint (PDF)](paper/main.pdf) · [Source](paper/main.tex) · [Lean core](lean/Sharp.lean) · [Exact checks](verification/) · [Scope and proof audit](AUDIT.md) · [Independent review](REVIEW.md)
 
 **Question.** Given positive and negative examples, how many fitting queries does it take to cover every fit by containment? The answer counts distinct queries, not atoms in one query.
