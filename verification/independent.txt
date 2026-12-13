@@ -1,7 +1,0 @@
-full product k/states/raw edges/path length 0 8 4 4
-full product k/states/raw edges/path length 1 144 51 12
-full product k/states/raw edges/path length 2 4096 1225 28
-full product k/states/raw edges/path length 3 160000 43561 60
-two-role diagrams arbitrary marks, loops, labels, orientations: 262144
-direct homomorphisms between canonical databases: 65536
-1200 quotient cases and variants Counter({'nonunique representative': 1185, 'not fit': 966, 'fit': 234})

@@ -1,0 +1,10 @@
+all register transitions 2 64
+all register transitions 3 4374
+all register transitions 4 524288
+q=2 k=1 factors=3 reachable=1458 sole_bits=121 unary_facts=7827 unary_bits=181873
+q=2 k=2 factors=4 reachable=2916 sole_bits=361 unary_facts=8340 unary_bits=192386
+q=2 k=3 factors=5 reachable=5832 sole_bits=841 unary_facts=8853 unary_bits=202899
+q=2 k=4 factors=6 reachable=11664 sole_bits=1799 unary_facts=9366 unary_bits=213412
+q=3 k=1 factors=4 reachable=36909 sole_bits=582 unary_facts=56140 unary_bits=1565559
+q=3 k=2 factors=5 reachable=110727 sole_bits=2322 unary_facts=56833 unary_bits=1579762
+q=3 k=3 factors=6 reachable=332181 sole_bits=7536 unary_facts=57526 unary_bits=1593965

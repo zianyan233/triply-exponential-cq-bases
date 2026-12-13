@@ -1,0 +1,2 @@
+exhaustive: pairs=4624 root-tests=252464 negative-tests=79921 largest-first-fixed-index=1 catalogue-tests=52064 weakened=118
+two roles, four labels: pairs=180 root-tests=52310 negative-tests=48857 largest-first-fixed-index=2 catalogue-tests=13555 weakened=15

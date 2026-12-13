@@ -1,35 +1,28 @@
 {
   "status": "SOLVED",
-  "headline": "Triply exponential bases of most-general fitting conjunctive queries",
-  "source": "https://arxiv.org/abs/2206.05080v3",
-  "source_doi": "10.1145/3858670",
-  "target": "Explicit basis cardinality at the tower height allowed by Theorems 3.32 and 5.32; strengthening the lower bound of Theorem 3.42",
+  "headline": "Matching orders after three logarithms for worst-case minimum fitting-basis cardinality on fixed schemas.",
+  "scope": "Independent quantitative strengthening, not a claim to answer a named author conjecture. The maximum ranges over finite labeled samples of size at most the stated budget admitting a finite basis. Upper bounds allow arbitrary negatives. One fixed negative suffices for the lower bounds.",
+  "classes": [
+    "Unary incidence-tree CQs with both edge directions; four unary and two binary symbols",
+    "All unary CQs; four unary and two binary symbols",
+    "All Boolean CQs; five unary and two binary symbols"
+  ],
   "theorems": [
-    "For every k >= 0 there are k+1 positive examples and one fixed seven-element negative over four unary and two binary relations, with exactly 14*k^2+37*k+112 facts in total.",
-    "For each of unary tree CQs and unrestricted unary CQs, a basis exists and the minimum number of members is M = 2^(2^(8*2^k-5)). Every inclusion-minimal basis has this exact size.",
-    "Adding one unary Root fact per example gives the identical basis count for all Boolean CQs, with 14*k^2+38*k+114 input facts.",
-    "In each class the number of weakly most-general equivalence classes is M."
+    "For every listed class, log_2 log_2 log_2 B_facts(N) = Theta(N (log log N)^2 / log N).",
+    "For every listed class, log_2 log_2 log_2 B_local(n) = Theta(n log log n / log n), in the explicit local-ID file format of Section 1.",
+    "The unary-tree finite-basis criterion stabilizes by |P| |D|^2 levels, with a finite catalogue of size at most C_d, C_0=5^|D| and C_(d+1)=(5+4 C_d)^|D|.",
+    "For q >= 2 and 1 <= k <= q^q, an explicit binary DFA family of k+q factors accepts just one common word w of length at least q^k-1; the induced samples force exactly 2^(2^|w|) members in every inclusion-minimal basis in each class."
   ],
-  "lean_files": [
-    "lean/TreeBasis.lean"
-  ],
-  "lean_endpoint": "ClockTree.BasisCase.conclusion",
+  "proof_boundary": "Lean checks the tree criterion, finite cost inequalities, construction of the complete binary automata, word uniqueness and size bounds, and the parametric cover and cardinality witnesses. Incidence syntax, the cited relative-homomorphism duality result for unrestricted upper bounds, file counts and asymptotic estimates are paper arguments. See AUDIT.md.",
+  "paper": ["paper/main.tex", "paper/main.pdf"],
+  "lean_files": ["lean/Sharp.lean"],
+  "lean_version": "v4.33.1",
+  "kernel_checks": 174,
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "verify_cmd": [
-    "python3 verification/check.py",
-    "python3 verification/independent.py",
-    "lake update",
-    "lake exe cache get",
-    "lake env lean -j1 -DwarningAsError=true lean/TreeBasis.lean"
-  ],
-  "axiom_reports": 115,
-  "formal_scope": "All k: exact positive and negative fact counts, exact basis cardinality and minimality for tree terms with two edge directions and for marked canonical structures with either singleton or arbitrary marks. Semantic tree maximality is checked directly. The general maximum-class count follows textually by containment from the checked covering and separation results.",
-  "status_scope": "Cardinality theorem for an explicit family, not a decision lower bound, compressed representation lower bound, or assertion that the authors posed this as a separate named conjecture. Independent preprint.",
-  "version": "1.0.0",
-  "contribution_type": "Independent strengthening of a lower bound, not a solution to a named author conjecture.",
-  "source_results": [
-    "https://arxiv.org/pdf/2206.05080v3#page=31",
-    "https://arxiv.org/pdf/2206.05080v3#page=51",
-    "https://arxiv.org/pdf/2206.05080v3#page=26"
-  ],
-  "reproducibility_review": "REVIEW.md"
+    "sha256sum -c SHA256SUMS",
+    "for check in packet colors frontier; do python3 verification/$check.py > $check.log && diff -u verification/$check.txt $check.log || exit 1; done",
+    "lake update && lake exe cache get",
+    "lake env lean -DwarningAsError=true -j1 lean/Sharp.lean > kernel.log && diff -u verification/axioms.txt kernel.log"
+  ]
 }

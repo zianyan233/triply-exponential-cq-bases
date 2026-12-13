@@ -1,8 +1,8 @@
 {
-  "title": "Triply exponential bases of most-general fitting conjunctive queries",
+  "title": "Sharp growth of bases of most-general fitting conjunctive queries",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Over a fixed vocabulary, bases of most-general fitting unary, Boolean and unary tree conjunctive queries can require a triply exponential number of members. An explicit family with one fixed seven-element negative example requires exactly 2^(2^L) members in any minimum basis, for L=8·2^k−5, and takes Θ(k²) input facts. This is a lower bound on basis cardinality, not the size of individual queries, not a decision-time bound, and not an answer to a named author conjecture.",
+  "description": "For fixed schemas, we prove matching growth orders after three logarithms for the worst minimum cardinality of bases of fitting unary trees, general unary, and Boolean conjunctive queries. The upper bound allows arbitrary negative examples; a fixed seven-point negative suffices for the lower bound. The result counts members, not query size. Only samples with a finite basis are considered.",
   "creators": [
     {
       "name": "Wang, Yuanhongde",

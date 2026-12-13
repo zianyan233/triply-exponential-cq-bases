@@ -1,5 +1,5 @@
 {
-  "title": "Triply exponential bases of most-general fitting conjunctive queries",
+  "title": "Sharp growth of bases of most-general fitting conjunctive queries",
   "authors": [
     {
       "given-names": "Yuanhongde",
@@ -9,24 +9,19 @@
   ],
   "date": "2026-12-13",
   "status": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "license": "MIT",
   "pdf": "paper/main.pdf",
   "tex": "paper/main.tex",
-  "abstract": "Over a fixed vocabulary, bases of most-general fitting unary, Boolean and unary tree conjunctive queries can require a triply exponential number of members. An explicit family with one fixed seven-element negative example requires exactly 2^(2^L) members in any minimum basis, for L=8·2^k−5, and takes Θ(k²) input facts. This is a lower bound on basis cardinality, not the size of individual queries, not a decision-time bound, and not an answer to a named author conjecture.",
-  "verification": "Lean 4.33.1 + Mathlib verifies the finite construction and exact minimum cardinality; 115 standard-only axiom probes. Independent exact CSP checks included.",
-  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and Lean formalization. This is an independent preprint, not a peer-reviewed journal publication.",
-  "sourceVenue": "Journal of the ACM",
-  "sourceUrl": "https://arxiv.org/pdf/2206.05080v3#page=31",
+  "abstract": "For fixed schemas, we prove matching growth orders after three logarithms for the worst minimum cardinality of bases of fitting unary trees, general unary, and Boolean conjunctive queries. The upper bound allows arbitrary negative examples; a fixed seven-point negative suffices for the lower bound. The result counts members, not query size. Only samples with a finite basis are considered.",
+  "verification": "Lean 4.33.1 mathematical core: 174 declarations with only standard axioms. Paper-level asymptotic and cited-duality arguments were independently reviewed; exact Python checks accompany the preprint.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and Lean verification. Independent preprint, not peer reviewed.",
+  "sourceVenue": "JACM",
+  "sourceUrl": "https://arxiv.org/pdf/2206.05080v3#page=24",
   "problemSources": [
     {
-      "label": "JACM source · author v3, Theorem 3.42 (prior basis-count bound)",
-      "url": "https://arxiv.org/pdf/2206.05080v3#page=31"
-    },
-    {
-      "label": "JACM source · author v3, Theorem 5.32 (tree-basis upper bound)",
-      "url": "https://arxiv.org/pdf/2206.05080v3#page=51"
+      "label": "JACM author version v3 · §3.3 and §5 (basis bounds)",
+      "url": "https://arxiv.org/pdf/2206.05080v3#page=24"
     }
-  ],
-  "doi": "10.5281/zenodo.25144034"
+  ]
 }

@@ -1,58 +1,109 @@
-# Independent reproducibility check
+# Independent adversarial audit: 35b8bcb1ce7ed41166f16e325324e6773f8a15cb18e5ea840157ee1268d9b793
 
-**Passed within the stated scope.** This was a separate technical check of the proof and executable files, not journal peer review or an endorsement by the original authors. The manuscript, Lean source, original integer test and their expected outputs are unchanged from the reviewed package. This release adds the independent checker, reference output and review documentation.
+The original working release was not used. A new extraction of 400,541 bytes
+of compressed input has a passing 17-entry SHA256SUMS. The proof reviewed
+is the printed preprint, not a claim that all of the following is formalized.
 
-## Claim and scope
+## Paper-level checks
 
-The [v3 Theorem 3.42](https://arxiv.org/pdf/2206.05080v3#page=31) and [PODS Theorem 3.27](https://doi.org/10.1145/3584372.3588655) lower bounds concern a doubly exponential number of queries. [Theorem 3.32](https://arxiv.org/pdf/2206.05080v3#page=26) and [Theorem 5.32](https://arxiv.org/pdf/2206.05080v3#page=51) bound the size of each member of a suitable basis, assuming one exists. This preprint improves the cardinality lower bound: log₂ log₂ log₂ M = log₂(8·2^k−5) has order √N, not N. This is not a decision lower bound or the resolution of a named author conjecture.
+- arXiv v3 SHA 31188050…c6433, p.6 and §§3.3 and 5, and v2 SHA
+  a91166fb…c9015 / PODS SHA 4f5118d6…1a374. The v3 duality
+  Proposition 3.29 and Theorem 3.30(2), pp.24–25 and Appendix B are the
+  relevant versions, cf. v2 Prop.3.15 and Theorem 3.16(2). The latter
+  applies to a *finite* right family D of data examples of the right arity
+  and a data example p, requiring a finite left family relative to p. It
+  supplies individual left members singly exponential in polynomial functions
+  of the explicit D and p. An invalid unary product point is set aside at
+  line 78 because no safe query could hold. If the input is empty on the
+  positive side the full one-point example works. Restrict the full tuple
+  product to active values for the theorem; this does not increase its fact
+  count. A dual left member f actually selected for a fitting canonical X has
+  f→X→p, and f→f then rules out f→D. This proves the required containment
+  direction at line 94 without assuming all returned left members fit.
+  Empty negative families and zero-fact Boolean examples have separate
+  trivial bounds. Unrestricted disconnected queries never use the negative
+  union test. Theorems 3.32, 5.32 and 5.37 concern member size, not tight
+  fixed-schema cardinality. The older Boolean height example in 3.42 does
+  not claim these rates.
+- The semantics in v3 Definitions 3.8–3.9 agree with lines 34–38,73:
+  cardinality after removing redundancy counts precisely the maximal
+  equivalence classes. A minimal basis need not agree syntactically. All
+  three lower bounds transfer to the three corresponding upper-bound classes.
+  Four unary labels, two edge symbols; Boolean adds a fifth unary predicate.
+  These are fixed for a row, not one identical signature across all three.
+- Lines 101–156: distinct negative marks must not be glued. At a fixed
+  root accepting a cut and a fixed positive point, the antecedent test is
+  closed under conjunction and contains top. If no single negative root
+  covers the test, conjoining one counterterm per negative root witnesses
+  failure. With an actual negative present the conjunction cannot be the
+  empty query. At d=0 a modal subtree requires only the positive and full
+  negative simulation check, not a corresponding edge at the cut point.
+  At d+1 the quantifier order is universal over both positive and cut
+  successors, existential over the full successor. Positive and inverse
+  roles both survive. A strict step adds a triple; even starting from the
+  empty set there are at most p₀m² strict steps. A depth-d representative's
+  homomorphism into a covered tree cannot travel farther than d, including
+  walks that turn back. Retaining one failed atom/modality per negative
+  point, not only per root, gives the claimed one-sided implication plus
+  exact D-profile; no preservation of arbitrary other positive failures
+  is needed. m=0 is handled separately. Since log M=O(H), the recurrence
+  C_d ≤ 2^((5(m+1))^(d+1)) at d=K=2^O(H) costs three exponentials, not four.
+- Lines 65–96: repeated isomorphic positive examples may be dropped before
+  packing without losing fits. Three name bits distinguish 6 or 7 symbols;
+  an m-fact active domain has at most 2m elements, with one extra point
+  occurrence in unary. A short file 2m<r satisfies 2m+1≤r, giving the
+  claimed bound even at a length jump. The 3-symbol padding is injective;
+  log products sum over files. Minimizing the two budgets with the respective
+  choices of r gives G and F; substituting N=Θ(n/log n) only applies to the
+  separately named globally charged encoding.
+- Lines 161–230: the set checker intersects digit constraints across the
+  entire q-pass block, not each pass separately. Empty masks cannot recover.
+  Registers borrow the digit only at zero and turn exactly q times. The
+  lexicographic first mismatch comparator latches until close. The last
+  address is an actual guard against g outside the k-prefix, even when all
+  digits are full. Binary parsing is unique, and incomplete terminal counts
+  and overflow cannot accept. There are q checkers, k registers; k need not
+  be a power. Taking q least with q^q≥s gives q=Θ(log s/loglog s), hence
+  q⁵2^q=s^o(1). The per-register second cost O(q log q) is essential.
+  k=ceil((s+1)/log q) ≤ s for large s and q^k−1≥2^s. Monotonicity in an
+  at-most budget lets an arbitrary sufficiently large integer budget be
+  filled to within fixed factors *after* three logarithms.
+- Lines 234–284: no edge can enter a marked point of a fitting canonical
+  example because such an edge cannot map to a positive. The least good set
+  therefore splits the nonmapping case even with multiple or no Boolean marks.
+  The witness edge out of the mark must go to the automata starts. Each
+  derivation branch reaches a terminal color and hence the unique common
+  word, regardless of other product cycles. The cover homomorphism is from
+  the color query to the arbitrary fit, not the reverse. The unique mark and
+  tagged addresses in that query's canonical model force its own coloring.
+  One fixed seven-point negative costs 88 facts, or 89 with the Boolean mark.
+  The bound is 2^(2^d) members at depth d, hence at least tow_3(s).
+  It does not assert a line-shaped product. The proof uses tree instances
+  for unrestricted lower bounds but separate upper arguments.
 
-## Mathematical cross-check
+## Independent exact tests
 
-Definitions 3.8–3.9 use answer inclusion q ⊆ b. Whichever representative
-b of a basis is selected to cover Qσ, a coloring τ with b ⊆ Qτ exists.
-The forced addresses give τ=σ. Thus each equivalence class of a maximal
-fit needs a distinct member. Selecting one per class preserves coverage;
-an arbitrary redundant basis need not have the exact cardinality M.
-A stricter fitting CQ can itself be contained in many of the maximal Qσ. A nonunique representative in the test output means that several colors can cover a stricter fit, not that two different maximal classes coincide.
+independent.py does not import the package. Simulating a synchronous product
+with a levelled cut frame (allowing both upward and downward transitions)
+reproduced 20,251 triple tests and 18,753 root-set tests in 4,297 frame pairs;
+734 successful cases need a different negative root for at least one cut
+point. It checked 2,648 counter states at radices 2,3,4,5,8 with 19,532
+target comparison classes (one representative for the entire out-of-range
+tail, not billions of enumerated addresses), all 66,064 repeated binary
+payload masks at q=2,3,4, and 319,600 small-file/large-file inequalities.
+All seven independently recomputed positive-and-negative fact and local-bit
+budgets agree with packet.txt. The first draft of the *audit* harness
+erroneously tried the non-address 2² at q=2,k=4 as an actual address, caught
+by its own guard and corrected to compare only valid addresses and to omit
+the nonexistent tail; the packaged scripts have not been edited.
 
-The cycle-free implication is not needed on arbitrary queries. For any
-canonical X mapping to the positive product, no edge enters a mark. The
-negative obstruction then gives a mark with a derivably good child. The
-least fixed point (finite proof tree) suffices even if X cycles, and
-successor tags and terminal colors are forced along each path. The map
-is from Qσ into X, not conversely. All required canonical variables are
-active, including the answer/root. In the Boolean case a diagram with no
-marks maps constantly to the full-label looped pass; one containing many
-marks permits simultaneous apex assignment when appropriate. An empty
-Boolean CQ is consequently never a fit. Full unary and Boolean models
-are distinguished by exact singleton versus arbitrary markings, including
-in testing entailment. Active-domain restrictions can be imposed with
-graph_capacity because both candidates and separating tests are active.
-A Finset representation can collapse syntactic duplicates; they are
-semantically equivalent and thus irrelevant to lower bounds and absent in
-any irredundant basis.
+## Reproduction verdict: PASS
 
-## Counts and replay
-
-The positive fact count is (k+1)(8(k+2)+4)+6(k+1)^2−2(k+1)−k.
-The negative has 20 unary and 68 binary facts; adding Root across k+2
-examples contributes k+2. Disjoint point names ensure example-set sums.
-The counter length counts the first step separately. Fresh replay Lean
-4.33.1 with warnings as errors 10.775s, 115 axiom probes matched; packaged
-Python 1.548s, exact output matched. Separate check: [independent.py](verification/independent.py),
-8.579s exit 0, including all product edges k=0..3, not just synchronized
-ones; 262144 two-node double-role diagrams with arbitrary unary marks;
-65536 direct canonical test pairs; 1200 fused query variants with extra
-marks and disconnected parts. These tests stress the proof but do not
-replace it.
-
-## Reviewed materials
-
-SHA-256 fingerprints:
-
-- [Full text v3](https://arxiv.org/pdf/2206.05080v3): `31188050c9153b6ee9d24332e1221d7864af52a2a32d8e9ebccaba09ee8c6433`.
-- [PODS 2023 UvA-DARE copy](https://pure.uva.nl/ws/files/150360934/3584372.3588655.pdf), as consulted (the repository cover sheet may vary by download): `4f5118d6f23089bcbddda3033992b617fc5db204b675963d95ad4f7098c1a374`.
-- [Lean source](lean/TreeBasis.lean): `0faa96fd802ed0d79e65371454913b7269972aa9db5379d84bd042f54c7567d6`.
-- [Independent checker](verification/independent.py): `69900015567b77cb1908ac85cde380f225e2e5e6d2d02ec72787bdd8db2695d3`.
-
-The original and independent checks are separate implementations. The independent checker enumerates complete product edges, compares homomorphism existence by direct finite domain pruning and backtracking, and tests the canonical presentations themselves. Its final 1,200 quotient trials use a fixed pseudorandom seed rather than an exhaustive quotient enumeration.
+Cold single-worker replay (Lean 4.33.1 -j1 -DwarningAsError=true with
+preinstalled Mathlib 4.33.1 imports) exited 0 in 331.879 s elapsed under
+I/O contention. All 174 theorem declarations are probed, output identical,
+axioms a subset of propext, Classical.choice, Quot.sound. Three packaged
+scripts ran sequentially in 12.721 s with byte-identical expected logs.
+All 17 SHA entries pass again after the replay. No blocking issue found.
+Do not represent this as proof of the precise multiplicative cardinality,
+of an existence decision-time bound, or of fully formalized big-O estimates.

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 type: software
-title: "Triply exponential bases of most-general fitting conjunctive queries"
+title: "Sharp growth of bases of most-general fitting conjunctive queries"
 message: "Please cite the preprint and the verification materials if you use this work."
 authors:
   - family-names: Wang
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
-version: "1.0.0"
+version: "2.0.0"
 license: MIT
 keywords:
   - conjunctive queries
@@ -15,7 +15,7 @@ keywords:
   - formal verification
 preferred-citation:
   type: unpublished
-  title: "Triply exponential bases of most-general fitting conjunctive queries"
+  title: "Sharp growth of bases of most-general fitting conjunctive queries"
   authors:
     - family-names: Wang
       given-names: Yuanhongde

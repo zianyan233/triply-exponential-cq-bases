@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.97in,top=0.88in,bottom=0.94in]{geometry}
+\usepackage[margin=0.98in,top=0.90in,bottom=0.96in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -14,165 +14,294 @@
 \newcommand{\Miss}{\mathsf{Miss}}
 \newcommand{\N}{\mathcal N}
 \newcommand{\cq}[1]{Q_{#1}}
-\newcommand{\fits}{\models}
 \newcommand{\image}{\longrightarrow}
-\title{Triply exponential bases of most-general\\fitting conjunctive queries}
+\newcommand{\tower}{\operatorname{tow}_3}
+\newcommand{\Sat}{\models}
+\newcommand{\op}[1]{\mathsf{#1}}
+\newcommand{\cut}[2]{#1{\upharpoonright}#2}
+\newcommand{\sgn}{\operatorname{cmp}}
+\title{Sharp growth of bases of most-general\\fitting conjunctive queries}
 \author{Yuanhongde Wang}
 \date{}
-\hypersetup{pdftitle={Triply exponential bases of most-general fitting conjunctive queries},pdfauthor={Yuanhongde Wang}}
+\hypersetup{pdftitle={Sharp growth of bases of most-general fitting conjunctive queries},pdfauthor={Yuanhongde Wang}}
 \begin{document}
 \maketitle
 \begin{abstract}
-How many queries are necessary to cover all conjunctive queries consistent with labeled data? Over a fixed schema, a single seven-element negative example and $k+1$ positive examples with $14k^2+37k+24$ facts in total on the positive side force a basis of exactly $2^{2^{8\cdot2^k-5}}$ members. The same family works both for unary tree queries and for arbitrary unary conjunctive queries. A root predicate gives the same bound for Boolean queries. The proof uses a path in a product of small automata to prescribe an exponential depth. A fixed negative example forces binary branching to that depth, with an independent choice of color at each leaf. Every fit implies one of the resulting queries, and no two choices are comparable.
+We determine, up to constant factors after taking three logarithms, the worst-case minimum number of queries in a finite basis of most-general fits. With $N$ input facts the answer after three logarithms is $\Theta(N(\log\log N)^2/\log N)$. In an explicit locally numbered encoding of $n$ bits it is $\Theta(n\log\log n/\log n)$. We obtain both bounds for unary tree queries, unrestricted unary queries and Boolean conjunctive queries over fixed small schemas. The tree upper bound uses a test on triples of states of the positive product and the negative union. For the lower bound, a set of small deterministic automata spells exactly one long word. Direct comparisons of register addresses enforce the carries of a counter. A fixed seven-point negative example turns the word into independently colorable leaves of a binary tree.
 \end{abstract}
 
-\section{The counting question}
-A query fits a collection of labeled examples if it accepts every positive and rejects every negative. Write $q\subseteq q'$ if, on every finite instance, every answer to $q$ is an answer to $q'$. For Boolean queries the condition is implication. Following ten Cate, Dalmau, Funk and Lutz~\cite[Definitions~3.8--3.9]{cdfl}, a \emph{basis of most-general fits} in a class $\mathcal Q$ is a finite set $B\subseteq\mathcal Q$ such that
-\begin{enumerate}
-\item every $b\in B$ fits, and
-\item for every fit $q\in\mathcal Q$, some $b\in B$ satisfies $q\subseteq b$.
-\end{enumerate}
-Minimal means inclusion-minimal. A fit is weakly most general if no fit is strictly above it in this order. We do not assume that members of an arbitrary basis are weakly most general.
+\section{The extremal function}
+A conjunctive query (CQ) is an existentially quantified conjunction of relational atoms, with no constants, equality or inequalities. A unary CQ has one free variable, which must occur in an atom. A tree CQ is unary and its incidence multigraph is connected and acyclic: vertices are variables and atoms, with one edge per argument occurrence. In particular a binary loop or two atoms joining the same pair of variables are not allowed in this class. Tree edges may point either way.
 
-In~\cite[Theorem~3.42]{cdfl}, a schema of size $O(n)$ and examples of size polynomial in $n$ force at least $2^{2^n}$ Boolean conjunctive queries (CQs) in any basis; see also~\cite[Theorem~3.27]{pods}. The construction colors points of an exponential path. A different result, Theorem~5.37 of~\cite{cdfl}, forces double-exponential size of \emph{individual} tree CQs over a fixed schema. That proof also identifies a weakly most-general query. Neither statement gives a triple-exponential number of members. Theorems~3.32 and~5.32 provide double-exponential upper bounds on member size when a basis exists. Over a fixed schema this permits triply exponentially many queries: name the variables of a query of size $s$ from $O(s)$ identifiers and count strings of $O(s\log(s+2))$ bits. We show this tower height is necessary.
+A sample $E=(E^+,E^-)$ consists of finite sets of positive and negative examples. In the unary case each instance has a distinguished point in its active domain. In the Boolean case there is no point. A fit accepts each positive and rejects each negative. Write $s\subseteq t$ for containment over all finite instances. Following ten Cate, Dalmau, Funk and Lutz~\cite[Definitions~3.8--3.9, Section~5]{cdfl}, a basis in a query class is a finite family $B$ of fits in that class such that every fit $s$ in the class satisfies $s\subseteq t$ for some $t\in B$. We count \emph{members}, not their lengths. A sample with no finite basis is outside the maximum below. If there are no fits, the empty cover has size zero; excluding such samples instead does not affect the result.
 
-\begin{theorem}\label{thm:base}
-For each $k\ge0$, set $L=8\cdot2^k-5$ and $M=2^{2^L}$.
-Over four unary and two binary relations there is a collection of $k+1$ pointed positive examples and a single fixed pointed negative example with seven elements. Their combined number of facts is
+For a fixed class and size convention let $b(M)$ be the maximum, over samples of size at most $M$ admitting a finite basis, of the smallest cardinality of such a basis. All logarithms are binary and estimates are for sufficiently large budgets. Put
 \[
- N=14k^2+37k+112.
+ \tower(x)=2^{2^{2^x}},\qquad
+ G(x)=\frac{x(\log\log x)^2}{\log x},\qquad
+ F(x)=\frac{x\log\log x}{\log x}.
 \]
-In each of the following two classes, a basis exists, every basis has at least $M$ members, and every inclusion-minimal basis has exactly $M$ members:
-\begin{enumerate}
-\item unary tree CQs, with edges allowed in either direction;
-\item all unary CQs, including disconnected queries.
-\end{enumerate}
-The same holds for all Boolean CQs if a fifth unary relation is added, with $N+k+2$ facts overall. In each class there are exactly $M$ weakly most-general equivalence classes.
-\end{theorem}
 
-Thus the minimum number is $2^{2^{2^{\Theta(\sqrt{N})}}}$ on these families. This is an output bound for explicit bases, not a time lower bound for deciding existence or generating a compressed description. We make no claim of a matching innermost exponent on all inputs. With a conventional fixed-width local identifier for each value in a facts list, the encoding length is $b=\Theta(N\log(N+2))$, giving innermost exponent $\Theta(\sqrt{b/\log(b+2)})$ under that convention.
-
-\paragraph{Conventions.}
-A CQ is a conjunction of relational atoms, with all variables existentially quantified except for the answer variable in the unary case. The answer variable must occur in an atom. Its canonical structure has the variables as elements and the atoms as facts. A unary tree CQ has connected acyclic incidence multigraph, with one vertex per variable and one per atom, and one edge per argument occurrence. We use distinct fresh variables in every new branch. In a unary example the answer is tested at the distinguished point. For uniform notation, a structure $X$ has a set $P_X$ of marked vertices: in the unary case this is the distinguished singleton, not part of the schema. In the Boolean case it is the interpretation of the extra predicate $\rootp$, with no restriction on its cardinality. We use singleton marks in the Boolean examples but allow arbitrary marks in competing queries and test instances. As in~\cite[Section~2]{cdfl}, example size counts facts and distinguished values belong to the active domain.
-
-Write $X\image Y$ if there is a map preserving every fact and taking $P_X$ into $P_Y$. A CQ with canonical structure $X$ accepts $Y$ exactly if $X\image Y$: the map is the witnessing assignment. In particular, a map from the canonical structure of $b$ to that of $q$ yields $q\subseteq b$. This direction will be crucial.
-
-\section{Synchronizing the positives}\label{sec:clock}
-
-The two edge relations are written $\xrightarrow{0}$ and $\xrightarrow{1}$. The unary relations are two tags $A_0,A_1$ and two terminal colors $F_0,F_1$. For $j=0,\ldots,k$ form a pointed structure $D_j$ with the $4(k+2)$ values
+\begin{theorem}\label{thm:main}
+For each row of the table,
 \[
- R_i(z), C_i(z) \qquad (0\le i\le k+1,\ z\in\bits).
+ b_{\rm facts}(N)=\tower(\Theta(G(N))),\qquad
+ b_{\rm local}(n)=\tower(\Theta(F(n))).
 \]
-The point is $R_k(0)$. Every value has both tags, and precisely the two values $C_{k+1}(z)$ have both terminal colors. A state stores a mode (return or carry), a head index $i$, and bit $z$. For $0\le i\le k$ the rules are as follows. A guard or assignment to bit $b_h$ applies only in the factor $j=h$, where that bit is $z$. Other factors ignore the guard and preserve $z$. No rule leaves index $k+1$.
 \begin{center}
-\begin{tabular}{@{}lllll@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-Source & Guard & Edge & Destination & Assignment\\
+Query class & Unary predicates & Binary predicates\\
 \midrule
-$R_0$ & always & 0 & $C_0$ & none\\
-$R_i$ ($i>0$) & $b_{i-1}=0$ & 0 & $R_{i-1}$ & none\\
-$C_i$ & $b_i=0$ & 1 & $R_i$ & $b_i\gets 1$\\
-$C_i$ & $b_i=1$ & 0 & $C_{i+1}$ & $b_i\gets 0$\\
+Unary tree CQs & 4 & 2\\
+All unary CQs & 4 & 2\\
+All Boolean CQs & 5 & 2\\
 \bottomrule
 \end{tabular}
 \end{center}
-There are $8(k+2)+4$ unary facts per factor. Before guards there are six transition choices per source index (two return values and two carry values with two roles). Each of the two carry guards removes one choice at $i=j$; the return guard removes one at $i=j+1$ if $j<k$. There are no duplicate transitions. Thus the total number of positive facts is
-\[
- (k+1)(8(k+2)+4)+6(k+1)^2-2(k+1)-k
- =14k^2+37k+24.
-\]
-The examples may be given disjoint value names. Every value is active, including the point.
+The upper bounds allow arbitrarily many negatives. For the lower bounds one fixed negative on seven points suffices. The conclusions hold also for the size of any inclusion-minimal basis and for the count of equivalence classes of weakly most-general fits on samples admitting a finite basis.
+\end{theorem}
 
-\begin{lemma}\label{lem:path}
-In the direct product of the positives, the component of the product point, even allowing backwards traversal, is a line of length $L+1$. Its role word $w_k$ satisfies
+\paragraph{Size conventions.}
+The first measure is the total number of facts, summing over both signs as in~\cite[Section~2]{cdfl}. The second concatenates one file per example. For $m$ facts encode the sign in one bit and $m$ by $1^m0$, then list the facts. Use three bits for a relation name and $w_m=\lceil\log(2m+1)\rceil$ bits for each occurrence of a value, with local identifiers from $1$ to $2m$. The arity follows from the name. A distinguished point, when present, costs one more field. With $r$ binary facts and $\delta=1$ in the unary case or $0$ otherwise, the length is exactly
 \[
- v_0=0,\qquad v_{i+1}=0w_i,\qquad w_i=v_i\,1\,v_i\,0 .
+ m+2+3m+(m+r+\delta)w_m.
 \]
-Every vertex on the line has both tags; only the last vertex has terminal colors, and it has both.
+In particular a small example is not charged the identifier width of the whole sample. If instead an encoding has cost uniformly $\Theta(N\log(N+2))$, substituting $N=\Theta(n/\log n)$ gives $\Theta(n(\log\log n)^2/(\log n)^2)$ after three logarithms. These conventions should not be interchanged.
+
+\paragraph{Counting and prior bounds.}
+In a finite cover remove any member contained in another until the survivors are pairwise incomparable. Each survivor is maximal among \emph{all} fits up to equivalence: a larger fit would have to be covered by another survivor. Conversely every maximal fit is equivalent to a survivor. Thus every inclusion-minimal basis has one member per such class, and every basis has at least that many members. Maximal here means weakly most general.
+
+The Boolean lower bound of~\cite[Theorem~3.42]{cdfl} uses a growing schema and forces a doubly exponential number of members in its parameter. Theorems~3.32 and 5.32 there bound individual basis members by a double exponential when a basis exists. The fixed-schema tree result in Theorem~5.37 is also about individual size. In earlier work~\cite{old} a quadratic-cost clock forced $\tower(\Theta(\sqrt N))$ members, proving the tower height is necessary. Here we match the \emph{innermost exponent} at every sufficiently large budget. We reuse the seven-point obstruction of~\cite{old}, but not the line property of that clock. The address sweep adapts an idea from the companion work~\cite{dfa}; the direct comparator below needs no program simulation. This is a quantitative sharpening, not a claim to settle a separately named conjecture or a lower bound on the decision time.
+
+\section{The product budget}\label{sec:packing}
+The positive product $P$ has tuples as points, facts interpreted coordinatewise and, where applicable, a distinguished tuple $p$. A CQ holds there exactly when it holds on every positive: take tuples of the individual witnessing assignments, or project. The empty product can be a single point with all possible facts. Redundant isomorphic positives can be discarded, including repeats differing only in data names. The point is part of the isomorphism test. Distinct remaining positives have distinct local files. We may work with the full tuple set; deleting nonactive tuples preserves safe queries. If a distinguished tuple is inactive, no safe unary CQ can fit. An empty Boolean positive permits at most the empty conjunction. Such cases can be set aside.
+
+\begin{lemma}\label{lem:packing}
+Let $p_0$ be the number of tuples in the product after deleting repeats, including nonactive tuples. Then $\log(p_0+1)$ is $O(G(N))$ under the fact budget and $O(F(n))$ under the local bit budget.
 \end{lemma}
 \begin{proof}
-Product facts hold coordinatewise. At a tuple with common mode and index, the forward label is forced whenever there is a move: zero on a return, and determined by bit $i$ on a carry. For a fixed label the successor in each factor is unique.
+Use $v_i$ for the number of active values of a positive with $m_i$ facts and $b_i$ bits. Thus $v_i\le 2m_i\le b_i$. The logarithm of the product is bounded by $\sum_i\lceil\log v_i\rceil$. For a general packing calculation charge cost $c_i=2m_i$ or $b_i$, choose an integer $r\ge 2$, and put $u=\lceil\log r\rceil$. Suppose all files of cost $<r$ have at most $D$ bits. Padding with a third symbol bounds their number by $3^D$. For larger files,
+\[
+ \lceil\log v_i\rceil\le u+\lfloor c_i/r\rfloor\le (u+1)c_i/r.
+\]
+Indeed $c_i<r(\lfloor c_i/r\rfloor+1)\le 2^u 2^{\lfloor c_i/r\rfloor}$. Thus the sum is at most $3^D u+(u+1)\sum_i c_i/r$.
 
-An incoming edge to $C_i$ must have label zero. At $R_i$, $i\le k$, an incoming one sets bit $i$, whereas an incoming zero from $R_{i+1}$ requires bit $i$ to be zero. For each fixed label, a predecessor in each factor is unique if it exists: its mode and index are forced, and the old value of an overwritten bit is determined by the guard. This excludes additional, nonsynchronized predecessors as well. At the initial $R_k$ with all bits zero, an incoming one is impossible and $R_{k+1}$ has no outgoing edge.
-
-Starting at $R_i$ with bits below $i$ zero, $v_i$ reaches $C_i$ unchanged. For $i=0$ this is the first rule. For $i>0$ one descends to $R_{i-1}$ and performs $w_{i-1}$. Indeed, starting with bits through $i$ zero, $w_i$ performs $v_i$, sets bit $i$ on returning to $R_i$, performs $v_i$ once again, then clears bit $i$ on reaching $C_{i+1}$. This proves both statements by induction. At $C_{k+1}$ no edge leaves. A repeated vertex would, by tracing the unique predecessors, give an incoming edge at the initial vertex. The line has length $|w_0|=4$ at $k=0$ and $|w_{i+1}|=4+2|w_i|$ in general, hence $|w_k|=4(2^{k+1}-1)$. The unary facts follow from the terminal rule.
+For facts take $D=2r+2+ru$, by the explicit format. With $r=\lfloor c\log N/\log\log N\rfloor$ and a sufficiently small constant $c>0$, the short-file count is at most $\sqrt N$. The large-file contribution is $O(G(N))$. For bits take $D=r=\lfloor c\log n\rfloor$ with $c$ small, obtaining at most $\sqrt n$ short files and a contribution $O(F(n))$ from the others.
 \end{proof}
 
-\section{A seven-element obstruction}\label{sec:negative}
-In any structure let $\good$ be the \emph{least} set closed under the following rules:
-\begin{enumerate}
-\item $F_0(x)$ or $F_1(x)$ places $x$ in $\good$.
-\item If for each $i\in\bits$ some successor $y_i$ of $x$ has tag $A_i$ and belongs to $\good$, place $x$ in $\good$.
-\end{enumerate}
-Successors can coincide, and the roles need not agree. Membership has a finite derivation.
+\paragraph{Unrestricted unary and Boolean CQs.}
+Write $M$ for the total budget (facts or bits, respectively), and $H$ for the corresponding $G(M)$ or $F(M)$. The fact size of $P$ is $O((1+p_0)^2)$ on the schemas in Theorem~\ref{thm:main}. For clarity, we use the \emph{relative} duality bound before estimating the product. By~\cite[Proposition~3.29]{cdfl} a basis supplies a finite homomorphism duality relative to $P$ with right side $E^-$. Theorem~3.30(2) there gives a finite left side with each member of size at most $2^{\mathrm{poly}(M+p_0+1)}$. This coarser form avoids any boundary convention at zero or one by increasing constants. Retain the canonical CQs of left members fitting $E$. Indeed if $s$ fits, its canonical structure maps to $P$ and to no negative, so a left member maps to it. This member maps to $P$ and cannot map to a negative: apply the duality to the member itself, using its identity map. Its canonical query therefore fits and covers $s$.
 
-The negative $\N$ is marked at a single apex $a$. It has four further states $\Pass(S)$ indexed by $S\subseteq\bits$ and two states $\Miss(i)$ indexed by $i\in\bits$. There is no incoming edge to $a$. Both roles have exactly the same edges:
+Over these schemas a query with $a$ atoms uses at most $2a$ variables and can be written in $O((a+1)\log(a+2))$ bits up to renaming. Since $H$ dominates $\log M$, Lemma~\ref{lem:packing} gives $a\le 2^{2^{O(H)}}$ and a count at most $\tower(O(H))$. With no negatives a constant-size family of single atoms suffices (incident to the answer in the unary case); use the empty conjunction for Boolean queries if allowed.
+
+\section{A bounded-depth criterion for tree bases}\label{sec:profile}
+The tree-only cover problem cannot simply use an unrestricted basis: a covering CQ might not be a tree. Here the relevant depth bound is polynomial in the \emph{materialized} positive product and the negative union. This keeps the saving from Lemma~\ref{lem:packing}.
+
+Write a rooted tree using the always-true term $\top$, unary marks, conjunction at a root, and modalities $\langle e\rangle t$ for an incident edge of oriented role $e$ to a point satisfying $t$. There are four oriented roles: the two binary symbols, forward and backward. Use fresh variables below each modality; conjunction identifies just the roots. The resulting terms express exactly unary tree CQs, except for the auxiliary empty term and conjunctions of empty terms. Conversely one may decompose any incidence tree from its distinguished variable, since unary atom vertices are leaves and binary atom vertices subdivide edges. The height counts edges, not conjunctions. Write $\cut t d$ for the term truncated at height $d$, retaining all labels at the boundary. In particular $\cut t0$ drops all modalities.
+
+Let $D$ be the ordinary disjoint union of the negatives, \emph{without} identifying distinguished points, and let $R$ be their set of distinguished points. Connectedness gives that $t$ rejects all negatives iff $D,a\not\Sat t$ for every $a\in R$. Assume $R\ne\varnothing$, since otherwise single root atoms and single incident edges suffice. In particular the empty term does not fit. Let $m=|V(D)|$ and $p_0=|V(P)|$, and put $K=p_0m^2$.
+
+For $u\in V(P)$ and $a,b\in V(D)$ define
+\[
+ (u,a,b)\in S_d
+ \ \Longleftrightarrow\
+ \forall t\ \big[(P,u\Sat t\ \land\ D,a\Sat\cut t d)\ \Rightarrow\ D,b\Sat t\big].
+\]
+Terms range over all finite trees, including $\top$. Put $T_d$ for
+\[
+ \forall a\in R\quad\exists b\in R\quad (p,a,b)\in S_d .
+\]
+In general the matching point $b$ need not be $a$.
+
+\begin{lemma}\label{lem:uniform}
+$T_d$ holds if and only if $\cut t d$ fits whenever $t$ fits.
+\end{lemma}
+\begin{proof}
+Assume $T_d$. If the cut holds at a negative point $a$, the full term holds at the corresponding negative point $b$, a contradiction. Positives are preserved by cutting.
+
+Conversely, a fixed $a\in R$ determines a family of terms satisfying the two antecedents for $(p,a,b)$. This family contains $\top$ and is closed under finite conjunction. If no $b\in R$ works for all terms, for each $b$ choose a term failing there. Their conjunction fits but its cut holds at $a$, contrary to hypothesis.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed}
+The sets $S_d$ increase and are constant from $K$ onwards. They can be computed in time polynomial in the explicit sizes of $P,D$.
+\end{lemma}
+\begin{proof}
+Write $u\preceq b$ if every term true at $u$ is true at $b$. This is the greatest simulation matching labels and incident edges of each orientation. Indeed a simulation preserves terms by induction. Conversely, if a successor of $u$ has no mate, conjoin one distinguishing term for each candidate successor of $b$ and put the resulting term under the relevant modality. This distinguishes $u$ from $b$. Use $\top$ for an empty conjunction. The greatest simulation is obtained by iteratively deleting violating pairs, starting from all pairs.
+
+For every $d$ the label condition is that each label common to $u,a$ also hold at $b$. For $S_0$, in addition, each $u\xrightarrow{e}u'$ must admit $b\xrightarrow{e}b'$ with $u'\preceq b'$. There is no edge condition at $a$, as the modality disappears in a zero-cut. For $S_{d+1}$ the edge condition instead is
+\[
+ \forall e,u',a':\
+ u\xrightarrow{e}u',\ a\xrightarrow{e}a'
+ \quad\Longrightarrow\quad
+ \exists b':\ b\xrightarrow{e}b',\ (u',a',b')\in S_d .
+\]
+Sufficiency follows by structural induction. For necessity, if an edge pair lacks a mate, conjoin a counterterm for each candidate $b'$. The conjunction is true at $u'$ and its $d$-cut is true at $a'$, but it fails at all $b'$. The enclosing modality contradicts membership in $S_{d+1}$. The same argument without $a'$ proves the base case.
+
+Increasing $d$ strengthens the antecedent of the defining implication, so $S_d\subseteq S_{d+1}$. Equality at any step persists by the recurrence. There are at most $K$ triples, and each round uses only finite local tests, proving both assertions.
+\end{proof}
+
+\begin{theorem}\label{thm:tree}
+A finite tree basis exists if and only if $T_K$ holds. If so the minimum size is at most $C_K$, where
+\[
+ C_0=5^m,\qquad C_{d+1}=(5+4C_d)^m.
+\]
+\end{theorem}
+\begin{proof}
+For necessity take the maximum depth $d$ of a finite basis, default zero. If a fit $t$ is covered by $s$, its canonical rooted tree receives a root-preserving homomorphism from that of $s$: evaluate the containment $t\subseteq s$ on the canonical tree of $t$. Every image vertex has distance at most $d$ from the root even for backwards edges. Thus whenever $\cut t d$ holds at some negative point, so does $s$. This contradiction shows the cut still fits. Lemmas~\ref{lem:uniform} and~\ref{lem:fixed} imply $T_K$.
+
+Conversely, $T_K$ allows cutting any fit at depth $K$. We give a sample-dependent finite catalogue for each depth $d$. For every term $t$ of depth at most $d$, the catalogue contains a term implied by $t$ and having exactly the same set of satisfying points in $D$. At each $a\in D$ where $t$ holds choose $\top$. Where $t$ fails choose \emph{one} failing top-level conjunct, flattening conjunctions. It is either a label or a modality. In the latter case replace the enclosed term by its representative one level down. All successors in $D$ give the same truth values as before, so the modality still fails at $a$. Conjoining the $m$ choices proves the claim: $t$ implies every choice, and every failure in $D$ was retained. There are at most five choices per point at depth zero, and at most $5+4C_d$ at the next depth. Retain just the fitting catalogue terms at depth $K$; they cover every fit. No retained term is empty.
+\end{proof}
+
+The recurrence gives $C_d\le 2^{(5(m+1))^{d+1}}$ by induction, since $5+4\cdot2^x\le 2^{x+4}$ for $x\ge1$ and $m(x+4)\le 5(m+1)x$. By $m\le 2M$ and Lemma~\ref{lem:packing}, $K\le 2^{O(H)}$, so $C_K\le \tower(O(H))$. This finishes the upper bounds.
+
+\section{A counter with a unique input word}\label{sec:machine}
+The lower bound needs synchronized depth, not a product component that is a line. We first give an explicit source of long unique words.
+
+\begin{lemma}\label{lem:counter}
+For $q\ge 2$ and $1\le k\le q^q$ there is a family of $q+k$ complete binary deterministic finite automata whose intersection consists of just one word $w$, with
+\[
+ |w|\ge q^k-1 .
+\]
+There are $k$ machines of $9(5q+4)+1$ states and $q$ machines of at most $9(L+1)2^q+1$ states each, where $L\le q(q(2q+2)+3)$.
+\end{lemma}
+
+\paragraph{Addresses and instructions.}
+Elements of $\mathbb Z_q$ are represented by $0,\ldots,q-1$. There is a register for each of the first $k$ functions $f:\mathbb Z_q\to\mathbb Z_q$ in lexicographic order of $(f(0),\ldots,f(q-1))$. The first address is the least significant digit. One packet names a target address $g$. It should do exactly this:
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
-State & Unary facts (aside from $\rootp$) & Successors\\
+Address & Required old digit & New digit\\
 \midrule
-$a$ & all four & both misses\\
-$\Pass(S)$ & both colors, tags in $S$ & all six nonapex states\\
-$\Miss(i)$ & both tags, no colors & both misses and $\Pass(S)$ with $i\notin S$\\
+$f<g$ & $q-1$, and $f$ is not the last register & $0$\\
+$f=g$ & less than $q-1$ & old digit plus $1$\\
+$f>g$ & arbitrary & unchanged\\
 \bottomrule
 \end{tabular}
 \end{center}
-There are $4+(4\cdot2+4)+2\cdot2=20$ unary facts and $2(2+4\cdot6+2\cdot4)=68$ binary facts. This gives the stated total. Adding one $\rootp$ fact per example in the Boolean case adds $k+2$.
+If $g$ lies beyond all registers, the last register rejects, even when all digits are full. This is essential to prevent an unbounded sequence of wraps.
 
-\begin{lemma}\label{lem:dual}
-Suppose no edge of $X$ enters $P_X$. Then $X\not\image\N$ if and only if there is a marked point with a successor in $\good$.
+We work first over nine commands. A row $j$ reads
+\[
+ \op{next}^{j}\;\op{read}\;
+ \op{prev}^{g(j)}\;\op{idle}^{q-g(j)}\;\op{check}.
+\]
+A pass consists of $\op{probe}$, all $q$ rows in order, then $\op{close},\op{turn}$. The packet is $q$ copies of the same pass followed by $\op{commit}$. Before the commit it has a fixed layout of length
+\[
+ L=q\left(3+\sum_{j=0}^{q-1}(j+q+2)\right)\le q(q(2q+2)+3).
+\]
+Only the $q$ slots for $\op{prev}$ and $\op{idle}$ in each row depend on the address.
+
+\paragraph{Checking a packet without storing an address.}
+For each $j$ use a checker with position $0,\ldots,L$ and a subset of $\mathbb Z_q$. Initially the position is zero and the set is full. At a fixed slot, empty the set on a mismatch. At a variable slot of row $j$ with zero-based offset $r$, keep exactly those currently possible digits $a$ that predict the command observed: $\op{prev}$ if $r<a$, otherwise $\op{idle}$. Ignore variable slots of other rows. Advance one position per command. At $L$ require a commit and a nonempty set to reset to the initial state; on failure reset the position with empty set. Empty sets can never become nonempty. Accept at position zero with nonempty set.
+
+All checkers together accept precisely concatenations of packets, including the empty concatenation. Indeed each complete block ending with a commit has a surviving digit for every row, common across all passes. Assemble these digits into a single $g$. Every command then agrees with the prescribed layout; acceptance disallows a partial last block. The converse follows by keeping the actual digit in every checker. This costs $(L+1)2^q$ states per checker. The factor $2^q$ will be inexpensive at the chosen parameters.
+
+\paragraph{The register automata.}
+A register at $f$ has a fixed flag telling whether it is last. Its $5q+4$ states are
+\[
+ D_b(z)\ (b\in\{*,<,=,>\},\ z\in\mathbb Z_q),\quad
+ T(z)\ (z\in\mathbb Z_q),\quad
+ U_{<},U_{=},U_{>},\quad \bot .
+\]
+$U_=$ is unused. Start at $D_*(0)$ and accept only $D_*(q-1)$. All unlisted actions are self-loops, including all actions at $\bot$. The following rules are deterministic.
+\begin{enumerate}
+\item $\op{probe}$ sends only $D_*(0)$ to $T(0)$.
+\item In $T(z)$, $\op{next}$ increments $z$ modulo $q$; $\op{read}$ replaces $z$ by $f(z)$; $\op{prev}$ decrements positive $z$ and sends zero to $U_<$. A $\op{check}$ at a nonzero $z$ goes to $U_>$, and at zero stays at $T(0)$.
+\item $\op{close}$ sends $T(z)$ to $D_=(0)$ and $U_b$ to $D_b(0)$. A $\op{turn}$ increments the argument of each $D_b$ modulo $q$, leaving $b$ unchanged.
+\item On $\op{commit}$ from $D_b(z)$ with $b\ne *$, apply the table above using $b$ for the comparison. On success return to $D_*$ with the new digit. On failure go to $\bot$.
+\end{enumerate}
+After a probe fires, every row of equal digits returns the temporary state to $T(0)$. At the first differing position, decrementing too far gives $U_<$ and a positive remainder gives $U_>$. Both persist until the close. Thus the pass records precisely $\sgn(f,g)$. The pass can use the digit storage as scratch because a probe fires only at zero. Starting at any $D_*(z)$, the $q$ cyclic turns put zero at a probe exactly once, and return the digit to $z$. A recorded comparison is not overwritten. Hence a whole packet implements the stated register update.
+
+\paragraph{Uniqueness and length.}
+At a packet boundary write the digits as $x_0,\ldots,x_{k-1}$. Unless all are $q-1$, the only legal target is the first position $j$ not yet full. It is legal, since no lower digit is the last register and all lower digits are full. At the all-full state no target is legal. The value $\sum_i x_iq^i$ increases by exactly one: the gain at $j$ is $q^j$, and the simultaneous loss at smaller indices is $(q-1)\sum_{i<j}q^i=q^j-1$. It begins at zero and reaches its maximum $q^k-1$ exactly when every digit is full. A rejected register never recovers. Consequently there is just one accepting sequence, with exactly $q^k-1$ packets.
+
+\paragraph{Binary alphabet.}
+Number the commands $0,\ldots,8$ and encode $c$ as $1^c0$. Pair each old state with the pending count $0,\ldots,8$, adding one dead state for overflow. A zero applies the counted command and resets the count. Require pending count zero at acceptance. This gives $9s+1$ states from $s$ states, exactly one binary word for each legal command string, and no shortening. This proves Lemma~\ref{lem:counter}.
+
+\begin{corollary}\label{cor:cost}
+For each sufficiently large integer $s$ a family as above has $|w|\ge 2^s$. If the state counts of its machines are $m_i$, then
+\[
+ \sum_i m_i=O\left(\frac{s\log s}{(\log\log s)^2}\right),\qquad
+ \sum_i m_i\log(m_i+2)=O\left(\frac{s\log s}{\log\log s}\right).
+\]
+\end{corollary}
+\begin{proof}
+Choose $q\ge 2$ least with $q^q\ge s$ and $k=\lceil(s+1)/\log q\rceil$. For large $s$, $k\le s\le q^q$ and $q^k-1\ge2^s$. The inequalities $(q-1)\log(q-1)<\log s\le q\log q$ give $q=\Theta(\log s/\log\log s)$, by substituting constant multiples of $\log s/\log\log s$ into $x\log x$. Thus $k=\Theta(s/\log\log s)$. The registers contribute $O(kq)$ states and $O(kq\log q)$ in the second measure. All checkers together use $O(q^4 2^q)$ states and $O(q^5 2^q)$ in the second measure, both $s^{o(1)}$ as $q=o(\log s)$. This works at every sufficiently large $s$, not just on a sparse subsequence.
+\end{proof}
+
+\section{Turning a unique word into a basis}\label{sec:negative}
+Write $E_0,E_1$ for the two edge roles. The unary predicates are the tags $A_0,A_1$ and the terminal colors $F_0,F_1$. A marked point in the unary case is the distinguished value. In the Boolean case marks are exactly the interpretation of the extra unary predicate $\rootp$. Boolean examples below have a single mark each, but competing queries and test instances may have any number. A map $X\image Y$ preserves all facts and sends marks to marks. The canonical structure of a query has variables as points, atoms as facts, and the answer variable marked in the unary case. The query accepts $Y$ exactly when its canonical structure maps to $Y$.
+
+Suppose a nonempty family of complete binary deterministic automata has common language $\{w\}$, $d=|w|$. For each automaton make a positive example with one point for each state and one fresh marked point. Use the transition edges and a single zero-edge from the mark to the start state. Give both tags to every point and both colors precisely to accepting states. For $m_i$ states, of which $a_i$ accept, there are $2m_i+1$ edges and $2(m_i+1)+2a_i$ unary facts, plus one more fact in the Boolean case. No edge enters the mark.
+
+\paragraph{The fixed negative.}
+We recall the obstruction from~\cite{old} to give a self-contained proof. In any structure write $\good$ for the least set containing all colored points and closed under the following rule: a point belongs to $\good$ if for both $i=0,1$ it has a successor in $\good$ bearing $A_i$. The successors may coincide and their roles may differ. Membership has a finite derivation.
+
+The negative example $\N$ has seven points. Only $a$ is marked. A pass is indexed by a subset $S$ of $\bits$, and a miss by $i\in\bits$. The listed successor sets apply to each role.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point & Facts other than $\rootp$ & Successors\\
+\midrule
+$a$ & All four unary labels & Both misses\\
+$\Pass(S)$ & Both colors, tags in $S$ & All six nonapex points\\
+$\Miss(i)$ & Both tags, no colors & Both misses; passes with $i\notin S$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This costs 20 unary and 68 binary facts, plus the Boolean mark if used.
+
+\begin{lemma}\label{lem:negative}
+If no edge of $X$ enters a mark, then $X\not\image\N$ iff some marked point has a successor in $\good$.
 \end{lemma}
 \begin{proof}
-In $\N$ a miss cannot lie in $\good$. Induct on a derivation: a miss has no terminal color, and all its successors are misses or passes missing the indicated tag. Homomorphisms preserve $\good$ by the same induction. Thus a marked point with a successor in $\good$ cannot map to the apex.
+No miss lies in $\good$ in $\N$, by induction on the derivation. Neither miss is colored, and a successor of $\Miss(i)$ bearing $A_i$ would have to be a miss. Maps preserve $\good$, so a marked point with a good successor prevents a map.
 
-For the converse, send each vertex in $\good$ to the pass with precisely its actual tags. At a vertex not in $\good$, neither color is present and some $i$ has no successor in $\good$ with tag $A_i$. Send it to $\Miss(i)$. This map preserves the four unary relations and all edges by the transition table. If no marked point has a successor in $\good$, change the images of \emph{all} marked points to the apex. No edge enters any of these points and their outgoing edges lead only to misses. Thus all relations and marks are preserved. The argument includes the case of an empty marking.
+Otherwise send each good point to the pass for its actual tags and each nongood point to a miss for some absent kind of good tagged successor. A nongood point has no color. The table preserves all edges: at a miss, every good successor lacks the indicated tag. Change the image of every marked point to $a$. Its successors still go to misses and no edge goes into a mark. This gives a map even with multiple or no marks.
 \end{proof}
 
-\section{From colors to a basis}\label{sec:cover}
-Write $w_k=0s$ with $|s|=L$. For every coloring $\sigma:\bits^L\to\bits$ form $\cq{\sigma}$ as follows. Give a marked root a single outgoing zero-edge to the root of a full binary tree of depth $L$. Vertices of the tree are addressed by strings $p$ of length at most $L$. If $|p|<L$, the two edges to $p0,p1$ both have role $s_{|p|+1}$ (positions start at one); the edge to $pi$ gives its child tag $A_i$. Only leaves bear colors, with $F_{\sigma(p)}$ at $p$. There are no further facts. In the Boolean version the initial marked root has the single $\rootp$ atom. The incidence graph is a tree: each new binary atom attaches a fresh variable, and unary atoms are pendant vertices.
+\paragraph{All colorings.}
+For each $\sigma:\bits^d\to\bits$ take a marked root with one outgoing zero-edge to the top of a full binary tree of depth $d$. At a vertex of address $u$ with $|u|<d$, both edges use role $w_{|u|+1}$, with positions starting at one. The child $ui$ has just tag $A_i$ besides any color. Color only the leaves, giving $u$ the single color $F_{\sigma(u)}$. There are no other facts. This is a unary tree query $\cq{\sigma}$, or a Boolean CQ on adding $\rootp$ to the initial root. Fresh variables for children and pendant unary atoms give the required incidence tree.
 
-\begin{lemma}\label{lem:fit}
-Every $\cq{\sigma}$ fits. Conversely, every fitting CQ, without a tree assumption, is contained in some $\cq{\sigma}$.
+\begin{lemma}\label{lem:cover}
+Every $\cq{\sigma}$ fits. Every fit, with no restriction to trees, is contained in some $\cq{\sigma}$.
 \end{lemma}
 \begin{proof}
-Map by depth to the product line of Lemma~\ref{lem:path} and project to each positive. The binary tree witnesses $\good$ at its top by induction from the leaves. The marked root has a successor in $\good$, so Lemma~\ref{lem:dual} excludes the negative.
+Map the tree by the run on $w$ to every positive. Its top is good by induction from the leaves, so Lemma~\ref{lem:negative} excludes the negative.
 
-Let $X$ be the canonical structure of any fit. Tuple its maps to the positive examples to obtain $u:X\image\prod_j D_j$. Every marked vertex maps to the product point. No edge can enter any marked vertex by Lemma~\ref{lem:path}. Since $X\not\image\N$, Lemma~\ref{lem:dual} produces a marked vertex $x$ with an edge to $y\in\good$. Its role is forced to be zero and $u(y)$ is the first vertex after the product point.
-
-Follow a finite derivation of $\good(y)$. At any nonterminal level, the image cannot have a color, so the derivation must supply both tagged successors. Both edges have the prescribed role because the product line has only one outgoing edge there. At the terminal level no successor exists, so the derivation supplies a color. Recording a color at every branch address defines one $\sigma$, and the chosen witnesses give a homomorphism from the canonical structure of $\cq{\sigma}$ to $X$. This is the required containment. Even if the derivation reuses a vertex, distinct variables may have the same image. Only vertices reached from $x$ are used; no connectivity restriction on $X$ was needed.
+Let $X$ be the canonical structure of a fit, and fix maps to the positives. Since none allows an edge into its mark, neither does $X$. Lemma~\ref{lem:negative} yields a marked point with an edge to a good point $y$. The edge must have role zero, and $y$ maps to the start state in every automaton. Fix a finite derivation of goodness at $y$. Every branch ends with a terminal color and therefore spells a common accepted word. Thus \emph{every} branch spells $w$. In particular all branches have the same length, and both outgoing roles used at a branch node must be the next symbol in $w$. Reading off the terminal colors gives $\sigma$, and the selected witnesses map $\cq{\sigma}$ into $X$. This is the required direction of containment. Repeated use of a point of $X$ is harmless: the map need not be injective. No assumption about extra transitions, cycles, reverse determinism or unreachable parts of the product is needed.
 \end{proof}
 
-\begin{lemma}\label{lem:dist}
-For any two colorings, $\cq{\sigma}\subseteq\cq{\tau}$ implies $\sigma=\tau$.
+\begin{lemma}\label{lem:colors}
+The minimum cardinality in each of the three classes is exactly $2^{2^d}$.
 \end{lemma}
 \begin{proof}
-Evaluate at the canonical structure of $\cq{\sigma}$. Its marked root and first edge are forced. At every branch there is exactly one child of each tag, so induction forces every address in $\cq{\tau}$ to its namesake. A leaf has just one color, hence $\tau(p)=\sigma(p)$ for all $p$.
+Each coloring is forced in its own canonical structure. The unique mark fixes the root and its unique outgoing edge fixes the top. At every internal node the two tags distinguish the children. Thus any color query mapping into this structure must agree with its leaf colors. The color queries are therefore pairwise incomparable. By Lemma~\ref{lem:cover} they form an inclusion-minimal basis, which has minimum cardinality by Section~1.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:base}]
-Lemma~\ref{lem:fit} gives a basis, also for the tree class since all its members are trees. For any basis $B$ choose a member $b_\sigma$ with $\cq{\sigma}\subseteq b_\sigma$. Again by Lemma~\ref{lem:fit}, $b_\sigma\subseteq\cq{\tau}$ for some $\tau$. Lemma~\ref{lem:dist} forces $\sigma=\tau$. Thus each $b_\sigma$ is equivalent to $\cq{\sigma}$ and different colorings require different members. These selected members still form a basis, so if $B$ is minimal they exhaust it. The count is $2^{|\bits^L|}=2^{2^L}$. The same argument shows that each $\cq{\sigma}$ is weakly most general, and by coverage every weakly most-general fit is equivalent to one of them.
-\end{proof}
+\paragraph{Filling every budget.}
+Use Corollary~\ref{cor:cost}. There are $O(m_i)$ facts per positive and $O(m_i\log(m_i+2))$ bits locally. The one negative has constant cost. Dropping any duplicate examples cannot increase the budget or change the set of fits. By Lemma~\ref{lem:colors} the minimum cardinality is at least $\tower(s)$. For facts choose $s=\lfloor cG(N)\rfloor$ and for bits choose $s=\lfloor cF(n)\rfloor$. For sufficiently small fixed $c>0$ the corresponding cost bound is at most the budget for every sufficiently large budget: in either substitution $\log s$ and $\log\log s$ are asymptotic to the corresponding logarithms of the budget. Together with the upper bounds this proves Theorem~\ref{thm:main}.
 
-\section{Verification and scope}
-The Lean theorem \texttt{ClockTree.BasisCase.conclusion} checks the input counts, the cardinality formula and the three basis statements for every $k$. For the graph proof, queries are finite canonical structures, and a separate recursive construction verifies that the colored terms are represented by actual finite marked structures. Containment is quantified over finite structures. The query-class theorem also allows restrictions on the query and test classes whenever they contain the colored queries and their distinguishing tests, respectively.
+\section{Verification boundaries}
+The proof files separate the finite constructions from asymptotic notation. The main formal checks cover the recurrence and saturation of the tree test, an explicit finite catalogue and its size bound, packet verification, counter evolution, binary recoding, and the conversion of a singleton language to tight basis cardinalities. The formal tree test proves the cut necessity via a finite layered structure: copies at levels $0,\ldots,d+1$ have edges changing level by at most one. At level zero all labels are allowed, and edges touching level zero ignore the base relation. Thus a $d$-cut witness lifts to a full witness at level $d+1$, and any term of depth at most $d$ that holds there projects back without reaching level zero. This avoids assuming a canonical-database theorem in that formal argument.
 
-Two proof choices differ from the presentation above. First, for the term-only tree proof the formalization transfers evaluation through products and two-way simulations. If a fit had no single coloring that it implied, a product of countermodels, one per coloring, would still satisfy the fit but admit no coloring. This auxiliary argument works on unrestricted structures before narrowing to finite tests. The direct canonical-structure proof for arbitrary CQs does not need this argument. Second, in the formal distinguishing tests each edge is available in both roles. The initial root can use either of two copies of the empty address, each leading to the same tagged children. From there, tags force all later addresses. Extra colors at internal vertices are harmless because colors in $\cq{\sigma}$ are tested only at leaves. No tree restriction applies to test databases.
-
-The database-to-formula conventions, asymptotic comparison with previous bounds and interpretation of explicit encodings are textual. The independent integer tests enumerate small negative-template instances, inspect the product paths through $k=9$, and evaluate all $256^2$ ordered coloring comparisons for $k=0$. They are regression tests, not part of the proof for arbitrary $k$.
+For the lower bound the general formal cover theorem quantifies over all query and test classes containing the displayed queries and distinguishing structures. Its tests allow both roles and extra colors on internal levels; the tags still force the leaf addresses. The correspondence of tree syntax with incidence graphs, the external relative-duality theorem, the chosen file format and asymptotic estimates are paper arguments. The exact finite computations in the accompanying scripts are regression tests, not an extrapolation to unbounded instances.
 
 \begin{thebibliography}{9}
 \bibitem{cdfl}
 B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
 Extremal fitting problems for conjunctive queries.
-\emph{Journal of the ACM} 73(6), 2026.
-\href{https://doi.org/10.1145/3858670}{doi:10.1145/3858670}.
+\emph{Journal of the ACM}, \href{https://doi.org/10.1145/3858670}{doi:10.1145/3858670}.
 Numbering refers to the public full version,
-\href{https://arxiv.org/abs/2206.05080v3}{arXiv:2206.05080v3}, 2025.
-\bibitem{pods}
-B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
-Extremal fitting problems for conjunctive queries.
-In \emph{PODS}, pp.~89--98, 2023.
-\href{https://doi.org/10.1145/3584372.3588655}{doi:10.1145/3584372.3588655}.
+\href{https://arxiv.org/abs/2206.05080v3}{arXiv:2206.05080v3}.
+\bibitem{old}
+Y.~Wang.
+\href{https://github.com/zianyan233/triply-exponential-cq-bases}{Triply exponential bases of most-general fitting conjunctive queries}.
+Preprint and verification materials, 2026.
+\bibitem{dfa}
+Y.~Wang.
+Tight nondeterministic space bounds for intersection of explicit binary automata.
+Companion manuscript, 2026.
 \end{thebibliography}
 \end{document}
